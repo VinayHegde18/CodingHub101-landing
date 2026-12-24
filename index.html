@@ -1,0 +1,511 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CodingHub101 | Digital Tools & Projects</title>
+
+    <meta name="description"
+        content="Welcome to CodingHub101. Explore practical digital tools, calculators and technology projects. Discover CalcHub, an all-in-one calculator hub.">
+
+    <meta name="keywords"
+        content="CodingHub101, CalcHub, online calculators, digital tools, technology projects">
+
+    <meta name="author" content="CodingHub101">
+
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://codinghub101.com/">
+
+    <meta name="theme-color" content="#080d18">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #080d18;
+            --card: rgba(255,255,255,0.045);
+            --border: rgba(255,255,255,0.10);
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+            --purple: #a78bfa;
+        }
+
+        body {
+            font-family: Inter, system-ui, -apple-system,
+                         BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 550px;
+            height: 550px;
+            background: rgba(56,189,248,0.10);
+            filter: blur(130px);
+            top: -220px;
+            left: -150px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 450px;
+            height: 450px;
+            background: rgba(139,92,246,0.10);
+            filter: blur(130px);
+            bottom: -200px;
+            right: -100px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: min(1100px, 90%);
+            margin: auto;
+        }
+
+        /* NAVBAR */
+
+        header {
+            border-bottom: 1px solid var(--border);
+            background: rgba(8,13,24,0.75);
+            backdrop-filter: blur(18px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            height: 76px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-link {
+            color: var(--muted);
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        .nav-link:hover {
+            color: white;
+        }
+
+        /* HERO */
+
+        .hero {
+            text-align: center;
+            padding: 110px 0 90px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 7px 16px;
+            border: 1px solid rgba(56,189,248,.25);
+            border-radius: 30px;
+            background: rgba(56,189,248,.07);
+            color: var(--accent);
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 7vw, 72px);
+            line-height: 1.12;
+            letter-spacing: -3px;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .gradient {
+            background: linear-gradient(
+                100deg,
+                #38bdf8,
+                #818cf8,
+                #c084fc
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: 25px auto 32px;
+            color: var(--muted);
+            font-size: 17px;
+        }
+
+        .primary-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 14px 25px;
+            border-radius: 10px;
+            background: linear-gradient(110deg,#0ea5e9,#6366f1);
+            color: white;
+            font-weight: 700;
+            font-size: 14px;
+            transition: .25s;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 35px rgba(56,189,248,.22);
+        }
+
+        /* SECTION */
+
+        .section {
+            padding: 45px 0 85px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-heading h2 {
+            font-size: 30px;
+            letter-spacing: -1px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        /* PROJECT CARD */
+
+        .project-card {
+            position: relative;
+            overflow: hidden;
+            padding: 38px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: linear-gradient(
+                135deg,
+                rgba(56,189,248,.09),
+                rgba(139,92,246,.06),
+                rgba(255,255,255,.025)
+            );
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 35px;
+            transition: .3s;
+        }
+
+        .project-card:hover {
+            border-color: rgba(56,189,248,.4);
+            transform: translateY(-4px);
+        }
+
+        .project-content {
+            max-width: 650px;
+        }
+
+        .project-label {
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .project-content h3 {
+            font-size: 34px;
+            margin: 12px 0;
+            letter-spacing: -1px;
+        }
+
+        .project-content p {
+            color: var(--muted);
+            font-size: 15px;
+            margin-bottom: 24px;
+        }
+
+        .project-icon {
+            width: 125px;
+            height: 125px;
+            flex-shrink: 0;
+            border-radius: 28px;
+            display: grid;
+            place-items: center;
+            font-size: 55px;
+            background: linear-gradient(
+                135deg,
+                rgba(56,189,248,.20),
+                rgba(139,92,246,.20)
+            );
+            border: 1px solid var(--border);
+        }
+
+        /* FEATURES */
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 25px;
+        }
+
+        .feature {
+            padding: 25px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+        }
+
+        .feature-icon {
+            font-size: 27px;
+            margin-bottom: 15px;
+        }
+
+        .feature h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .feature p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 30px 0;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        footer a {
+            color: var(--accent);
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 700px) {
+            .hero {
+                padding: 80px 0 65px;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            .project-card {
+                padding: 25px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .project-icon {
+                width: 85px;
+                height: 85px;
+                font-size: 40px;
+                border-radius: 20px;
+            }
+
+            .project-content h3 {
+                font-size: 28px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="/" class="logo">
+                    CodingHub<span>101</span>
+                </a>
+
+                <a href="#projects" class="nav-link">
+                    Explore Projects →
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <main>
+        <section class="hero container">
+
+            <div class="hero-tag">
+                ✦ Welcome to CodingHub101
+            </div>
+
+            <h1>
+                Technology made
+                <span class="gradient">simple.</span>
+            </h1>
+
+            <p>
+                Discover useful digital tools, practical solutions
+                and technology projects designed to make everyday
+                tasks easier.
+            </p>
+
+            <a href="#projects" class="primary-btn">
+                Explore Projects →
+            </a>
+
+        </section>
+
+        <!-- PROJECTS -->
+        <section class="section container" id="projects">
+
+            <div class="section-heading">
+                <h2>Featured Project</h2>
+                <p>Explore one of our digital tools.</p>
+            </div>
+
+            <div class="project-card">
+
+                <div class="project-content">
+
+                    <div class="project-label">
+                        Featured Digital Tool
+                    </div>
+
+                    <h3>CalcHub</h3>
+
+                    <p>
+                        Your all-in-one calculator hub.
+                        Explore financial, mathematical, health,
+                        conversion and everyday calculators.
+                        Fast, accessible and easy to use.
+                    </p>
+
+                    <a
+                        href="https://calchub.codinghub101.com/"
+                        class="primary-btn"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        Explore CalcHub ↗
+
+                    </a>
+
+                </div>
+
+                <div class="project-icon" aria-hidden="true">
+                    🧮
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FEATURES -->
+        <section class="section container">
+
+            <div class="section-heading">
+                <h2>What We Focus On</h2>
+                <p>Our approach to building digital tools.</p>
+            </div>
+
+            <div class="features">
+
+                <div class="feature">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Simple & Fast</h3>
+                    <p>
+                        Straightforward digital experiences
+                        designed for convenience.
+                    </p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">💡</div>
+                    <h3>Practical Solutions</h3>
+                    <p>
+                        Useful tools that help simplify
+                        everyday calculations and tasks.
+                    </p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">🌐</div>
+                    <h3>Accessible Anywhere</h3>
+                    <p>
+                        Web-based tools that work across
+                        desktop, tablet and mobile devices.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>
+                © <span id="year">2026</span> CodingHub101.
+                All rights reserved.
+            </p>
+
+            <p style="margin-top:8px">
+                Explore
+                <a href="https://calchub.codinghub101.com/">
+                    CalcHub
+                </a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Automatically update the copyright year.
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+</html>
